@@ -7,5 +7,7 @@ data class Plantas(
     val dias_max_sin_riego_invierno: Int?,
     val activo: Int?,
     val imagen_path: String?,
-    val grupo_id: Int?
+    val grupo_id: Int?,
+    val ubicacion: String = "interior",
+    val exposicion: String = "media_sombra"
 )

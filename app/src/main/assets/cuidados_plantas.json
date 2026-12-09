@@ -1,0 +1,762 @@
+{
+  "version": 1,
+  "provincias_zonas": {
+    "caba": "templado",
+    "ciudad_de_buenos_aires": "templado",
+    "capital_federal": "templado",
+    "buenos_aires": "templado",
+    "catamarca": "arido",
+    "chaco": "calido",
+    "chubut": "frio",
+    "cordoba": "templado",
+    "corrientes": "calido",
+    "entre_rios": "templado",
+    "formosa": "calido",
+    "jujuy": "calido",
+    "la_pampa": "templado",
+    "la_rioja": "arido",
+    "mendoza": "arido",
+    "misiones": "calido",
+    "neuquen": "frio",
+    "rio_negro": "frio",
+    "salta": "calido",
+    "san_juan": "arido",
+    "san_luis": "templado",
+    "santa_cruz": "frio",
+    "santa_fe": "templado",
+    "santiago_del_estero": "calido",
+    "tierra_del_fuego": "frio",
+    "tucuman": "calido"
+  },
+  "plantas": [
+    {
+      "nombre": "Potus",
+      "alias": ["pothos", "potos", "epipremnum"],
+      "nombre_cientifico": "Epipremnum aureum",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 7, "verano": 5, "otono": 10, "invierno": 14 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 5, "verano": 3, "otono": 7, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Luz indirecta brillante; tolera media sombra.",
+        "temperatura": "18 a 28 grados C; evitar menos de 10.",
+        "humedad": "Media; pulverizar en ambientes secos.",
+        "abono": "Fertilizante liquido cada 4 semanas en primavera y verano.",
+        "poda": "Podar hojas secas y guiar los tallos.",
+        "sustrato": "Suelo suelto y bien drenado.",
+        "toxicidad": "Toxica para mascotas si se ingiere.",
+        "problemas_comunes": ["hojas amarillas por exceso de riego", "puntas secas por baja humedad"],
+        "notas": "Dejar secar la capa superior del sustrato antes de regar."
+      }
+    },
+    {
+      "nombre": "Monstera",
+      "alias": ["costilla de adan", "monstera deliciosa"],
+      "nombre_cientifico": "Monstera deliciosa",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 8, "verano": 6, "otono": 12, "invierno": 16 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 6, "verano": 4, "otono": 9, "invierno": 13 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Luz indirecta brillante, sin sol directo fuerte.",
+        "temperatura": "18 a 30 grados C; proteger del frio.",
+        "humedad": "Alta; pulverizar varias veces por semana.",
+        "abono": "Abono rico en nitrogeno cada 3 o 4 semanas en crecimiento.",
+        "poda": "Retirar hojas viejas y dar tutores para trepar.",
+        "sustrato": "Suelo organico con buen drenaje y materia organica.",
+        "toxicidad": "Toxica para mascotas.",
+        "problemas_comunes": ["hojas sin agujeros por falta de luz", "bordes marrones por aire seco"],
+        "notas": "Regar cuando el sustrato este casi seco en los primeros 3 cm."
+      }
+    },
+    {
+      "nombre": "Sansevieria",
+      "alias": ["lengua de suegra", "sansevieria trifasciata", "dracaena trifasciata"],
+      "nombre_cientifico": "Dracaena trifasciata",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 18, "verano": 14, "otono": 25, "invierno": 35 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 15, "verano": 10, "otono": 22, "invierno": 30 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Resiste sol y sombra; prefiere luz filtrada.",
+        "temperatura": "15 a 30 grados C.",
+        "humedad": "Baja; no necesita pulverizacion.",
+        "abono": "Muy poco, una o dos veces por temporada.",
+        "poda": "Quitar hojas dañadas desde la base.",
+        "sustrato": "Sustrato arenoso y muy drenado.",
+        "toxicidad": "Toxica para mascotas.",
+        "problemas_comunes": ["pudricion por exceso de riego", "hojas arrugadas por falta de agua"],
+        "notas": "Es mejor quedarse corto con el riego que pasarse."
+      }
+    },
+    {
+      "nombre": "Helecho",
+      "alias": ["helecho de boston", "nephrolepis"],
+      "nombre_cientifico": "Nephrolepis exaltata",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 4, "invierno": 6 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 2, "verano": 1, "otono": 3, "invierno": 5 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Semisombra; evitar sol directo.",
+        "temperatura": "16 a 24 grados C.",
+        "humedad": "Muy alta; pulverizar a diario.",
+        "abono": "Liquido diluido cada 3 semanas en primavera y verano.",
+        "poda": "Cortar frondas secas para estimular nuevas.",
+        "sustrato": "Rico en materia organica y humedo constante.",
+        "toxicidad": "No toxico para mascotas.",
+        "problemas_comunes": ["puntas secas por baja humedad", "amarilleo por exceso de sol"],
+        "notas": "Mantener el sustrato siempre ligeramente humedo."
+      }
+    },
+    {
+      "nombre": "Cactus",
+      "alias": ["cacto", "cactus de interior"],
+      "nombre_cientifico": "Familia Cactaceae",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 25, "verano": 20, "otono": 35, "invierno": 50 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 20, "verano": 15, "otono": 30, "invierno": 45 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Mucha luz; sol directo varias horas.",
+        "temperatura": "10 a 35 grados C.",
+        "humedad": "Baja.",
+        "abono": "Abono para cactus una vez en primavera.",
+        "poda": "Solo retirar partes secas o dañadas.",
+        "sustrato": "Sustrato mineral muy drenado.",
+        "toxicidad": "Espinas pueden lastimar.",
+        "problemas_comunes": ["pudricion por exceso de riego", "crecimiento flaco por falta de luz"],
+        "notas": "En invierno casi no regar si esta en reposo."
+      }
+    },
+    {
+      "nombre": "Suculenta",
+      "alias": ["suculentas", "echeveria", "planta de roseta"],
+      "nombre_cientifico": "Varias especies",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 15, "verano": 12, "otono": 20, "invierno": 30 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 12, "verano": 9, "otono": 18, "invierno": 26 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno o luz muy brillante.",
+        "temperatura": "10 a 30 grados C.",
+        "humedad": "Baja.",
+        "abono": "Abono para cactus y suculentas en primavera.",
+        "poda": "Quitar hojas secas de la base.",
+        "sustrato": "Sustrato para cactus con piedra pomez.",
+        "toxicidad": "Generalmente no toxica.",
+        "problemas_comunes": ["etiolacion por falta de luz", "pudricion por riego excesivo"],
+        "notas": "Regar solo cuando el sustrato este completamente seco."
+      }
+    },
+    {
+      "nombre": "Aloe vera",
+      "alias": ["aloe", "sabila"],
+      "nombre_cientifico": "Aloe vera",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 18, "verano": 15, "otono": 25, "invierno": 35 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 15, "verano": 12, "otono": 22, "invierno": 30 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Mucha luz, sol suave.",
+        "temperatura": "12 a 30 grados C.",
+        "humedad": "Baja.",
+        "abono": "Una vez al año en primavera.",
+        "poda": "Cortar hojas externas para cosechar.",
+        "sustrato": "Muy drenado, tipo arenoso.",
+        "toxicidad": "El latex puede irritar; no apta para mascotas.",
+        "problemas_comunes": ["hojas blandas por exceso de riego", "manchas por sol fuerte"],
+        "notas": "Evitar agua estancada en la maceta."
+      }
+    },
+    {
+      "nombre": "Albahaca",
+      "alias": ["basilico", "ocimum basilicum"],
+      "nombre_cientifico": "Ocimum basilicum",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 4, "invierno": 6 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 2, "verano": 2, "otono": 3, "invierno": 5 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno, al menos 5 horas.",
+        "temperatura": "15 a 30 grados C; muy sensible al frio.",
+        "humedad": "Media.",
+        "abono": "Abono organico cada 3 semanas.",
+        "poda": "Pinzar flores y puntas para fomentar hojas.",
+        "sustrato": "Fertil y bien drenado.",
+        "toxicidad": "No toxica.",
+        "problemas_comunes": ["hojas amarillas por falta de sol", "floracion temprana por estres"],
+        "notas": "No mojar demasiado las hojas para evitar hongos."
+      }
+    },
+    {
+      "nombre": "Romero",
+      "alias": ["rosmarinus", "salvia rosmarinus"],
+      "nombre_cientifico": "Salvia rosmarinus",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 7, "verano": 5, "otono": 10, "invierno": 14 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 5, "verano": 4, "otono": 8, "invierno": 12 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno.",
+        "temperatura": "10 a 30 grados C.",
+        "humedad": "Baja.",
+        "abono": "Poco; una vez en primavera.",
+        "poda": "Podar despues de florecer.",
+        "sustrato": "Arenoso y muy drenado.",
+        "toxicidad": "No toxico.",
+        "problemas_comunes": ["hongos por exceso de humedad", "tallos leñosos por falta de poda"],
+        "notas": "Prefiere quedarse seco antes que encharcado."
+      }
+    },
+    {
+      "nombre": "Lavanda",
+      "alias": ["lavandula", "lavanda comun"],
+      "nombre_cientifico": "Lavandula angustifolia",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 8, "verano": 6, "otono": 12, "invierno": 18 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 6, "verano": 5, "otono": 10, "invierno": 15 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno.",
+        "temperatura": "10 a 30 grados C.",
+        "humedad": "Baja.",
+        "abono": "Escaso, una vez al año.",
+        "poda": "Podar a fines del invierno.",
+        "sustrato": "Calcareo, arenoso y drenado.",
+        "toxicidad": "No toxica.",
+        "problemas_comunes": ["pudricion por exceso de agua", "poca floracion por falta de sol"],
+        "notas": "Evitar sustratos ricos en materia organica."
+      }
+    },
+    {
+      "nombre": "Menta",
+      "alias": ["menta comun", "mentha"],
+      "nombre_cientifico": "Mentha spicata",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 4, "invierno": 5 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 2, "verano": 2, "otono": 3, "invierno": 4 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Semisombra o sol suave.",
+        "temperatura": "15 a 25 grados C.",
+        "humedad": "Alta.",
+        "abono": "Abono organico cada 4 semanas.",
+        "poda": "Cosechar puntas para mantener compacta.",
+        "sustrato": "Humedo y rico en materia organica.",
+        "toxicidad": "No toxica.",
+        "problemas_comunes": ["hojas quemadas por sol fuerte", "seca por falta de agua"],
+        "notas": "Crece rapido; conviene trasplantar cada año."
+      }
+    },
+    {
+      "nombre": "Oregano",
+      "alias": ["oreganum", "oregano comun"],
+      "nombre_cientifico": "Origanum vulgare",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 6, "verano": 5, "otono": 9, "invierno": 13 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 5, "verano": 4, "otono": 7, "invierno": 11 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno.",
+        "temperatura": "10 a 30 grados C.",
+        "humedad": "Baja.",
+        "abono": "Poco; una vez en primavera.",
+        "poda": "Podar para estimular hojas tiernas.",
+        "sustrato": "Ligero y drenado.",
+        "toxicidad": "No toxico.",
+        "problemas_comunes": ["pudricion por exceso de agua", "poco aroma por falta de sol"],
+        "notas": "Muy resistente a la sequia."
+      }
+    },
+    {
+      "nombre": "Perejil",
+      "alias": ["petroselinum", "perejil comun"],
+      "nombre_cientifico": "Petroselinum crispum",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 4, "verano": 3, "otono": 5, "invierno": 8 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 4, "invierno": 6 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Semisombra o sol suave.",
+        "temperatura": "10 a 25 grados C.",
+        "humedad": "Media.",
+        "abono": "Abono liquido cada 4 semanas.",
+        "poda": "Cosechar desde afuera para estimular nuevas hojas.",
+        "sustrato": "Profundo, humedo y drenado.",
+        "toxicidad": "No toxico.",
+        "problemas_comunes": ["hojas amarillas por exceso de agua", "crecimiento lento por falta de luz"],
+        "notas": "Buen compañero de huerta."
+      }
+    },
+    {
+      "nombre": "Tomate",
+      "alias": ["tomatera", "solanum lycopersicum"],
+      "nombre_cientifico": "Solanum lycopersicum",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 4, "invierno": 7 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 2, "verano": 1, "otono": 3, "invierno": 5 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno, 6 a 8 horas.",
+        "temperatura": "18 a 28 grados C.",
+        "humedad": "Media.",
+        "abono": "Abono rico en potasio cada 2 semanas.",
+        "poda": "Deschuponar y tutorar.",
+        "sustrato": "Fertil, profundo y bien drenado.",
+        "toxicidad": "Las hojas y tallos son toxicos para mascotas.",
+        "problemas_comunes": ["tizon por exceso de humedad", "frutos rajados por riego irregular"],
+        "notas": "Riego constante para evitar podredumbre apical."
+      }
+    },
+    {
+      "nombre": "Ficus lyrata",
+      "alias": ["ficus hoja de violin", "higuera de hoja de violin"],
+      "nombre_cientifico": "Ficus lyrata",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 7, "verano": 5, "otono": 10, "invierno": 14 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 5, "verano": 4, "otono": 8, "invierno": 11 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Mucha luz indirecta.",
+        "temperatura": "18 a 28 grados C.",
+        "humedad": "Media.",
+        "abono": "Abono cada 4 semanas en primavera y verano.",
+        "poda": "Podar para controlar altura.",
+        "sustrato": "Drenado y rico en materia organica.",
+        "toxicidad": "Toxico para mascotas.",
+        "problemas_comunes": ["manchas marrones por exceso de agua", "caida de hojas por corrientes de aire"],
+        "notas": "No le gustan los cambios bruscos de lugar."
+      }
+    },
+    {
+      "nombre": "Ficus elastica",
+      "alias": ["gomero", "arbol de caucho"],
+      "nombre_cientifico": "Ficus elastica",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 8, "verano": 6, "otono": 11, "invierno": 15 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 6, "verano": 4, "otono": 9, "invierno": 12 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Luz indirecta brillante.",
+        "temperatura": "15 a 28 grados C.",
+        "humedad": "Media.",
+        "abono": "Cada 4 semanas en crecimiento.",
+        "poda": "Podar puntas para ramificar.",
+        "sustrato": "Drenado y fertil.",
+        "toxicidad": "Toxico para mascotas.",
+        "problemas_comunes": ["hojas amarillas por exceso de riego", "perdida de hojas por frio"],
+        "notas": "Limpiar las hojas para que respiren."
+      }
+    },
+    {
+      "nombre": "Zamioculca",
+      "alias": ["zamioculcas", "planta del dinero"],
+      "nombre_cientifico": "Zamioculcas zamiifolia",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 16, "verano": 12, "otono": 22, "invierno": 30 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 14, "verano": 10, "otono": 20, "invierno": 28 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Luz indirecta; tolera sombra.",
+        "temperatura": "15 a 28 grados C.",
+        "humedad": "Baja.",
+        "abono": "Una o dos veces por temporada.",
+        "poda": "Quitar hojas secas.",
+        "sustrato": "Muy drenado.",
+        "toxicidad": "Toxica para mascotas.",
+        "problemas_comunes": ["pudricion por exceso de riego", "tallos largos por poca luz"],
+        "notas": "Resiste muy bien la sequia."
+      }
+    },
+    {
+      "nombre": "Calathea",
+      "alias": ["calatea", "planta de la oracion"],
+      "nombre_cientifico": "Calathea spp.",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 4, "verano": 3, "otono": 6, "invierno": 9 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 5, "invierno": 7 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Semisombra, sin sol directo.",
+        "temperatura": "18 a 26 grados C.",
+        "humedad": "Muy alta.",
+        "abono": "Cada 3 semanas en crecimiento.",
+        "poda": "Quitar hojas secas.",
+        "sustrato": "Húmedo y suelto.",
+        "toxicidad": "No toxica para mascotas.",
+        "problemas_comunes": ["bordes secos por baja humedad", "hojas enrolladas por falta de agua"],
+        "notas": "Usar agua sin cloro si es posible."
+      }
+    },
+    {
+      "nombre": "Orquidea",
+      "alias": ["phalaenopsis", "orquidea mariposa"],
+      "nombre_cientifico": "Phalaenopsis spp.",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 7, "verano": 5, "otono": 9, "invierno": 12 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 6, "verano": 4, "otono": 8, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Luz indirecta brillante.",
+        "temperatura": "18 a 26 grados C.",
+        "humedad": "Alta.",
+        "abono": "Fertilizante para orquideas cada 2 semanas.",
+        "poda": "Cortar la vara cuando se seque.",
+        "sustrato": "Corteza especifica para orquideas.",
+        "toxicidad": "No toxica.",
+        "problemas_comunes": ["raices podridas por exceso de agua", "no florece por falta de luz"],
+        "notas": "Regar por inmersion y dejar escurrir bien."
+      }
+    },
+    {
+      "nombre": "Violeta africana",
+      "alias": ["saintpaulia", "violeta de los floristas"],
+      "nombre_cientifico": "Saintpaulia ionantha",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 4, "verano": 3, "otono": 6, "invierno": 8 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 5, "invierno": 7 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Luz indirecta abundante.",
+        "temperatura": "18 a 24 grados C.",
+        "humedad": "Media-alta.",
+        "abono": "Fertilizante para floracion cada 2 semanas.",
+        "poda": "Quitar flores y hojas marchitas.",
+        "sustrato": "Ligero y drenado.",
+        "toxicidad": "No toxica.",
+        "problemas_comunes": ["manchas en hojas por agua", "no florece por falta de luz"],
+        "notas": "Evitar mojar las hojas."
+      }
+    },
+    {
+      "nombre": "Geranio",
+      "alias": ["pelargonium", "malvon"],
+      "nombre_cientifico": "Pelargonium hortorum",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 5, "verano": 4, "otono": 7, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 4, "verano": 3, "otono": 6, "invierno": 8 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno.",
+        "temperatura": "10 a 28 grados C.",
+        "humedad": "Media.",
+        "abono": "Cada 3 semanas en floracion.",
+        "poda": "Podar flores secas y tallos largos.",
+        "sustrato": "Drenado y algo arenoso.",
+        "toxicidad": "Levemente toxico para mascotas.",
+        "problemas_comunes": ["pudricion por exceso de agua", "hongos por mala ventilacion"],
+        "notas": "Buena ventilacion para prevenir hongos."
+      }
+    },
+    {
+      "nombre": "Jazmin",
+      "alias": ["jasminum", "jazmin comun"],
+      "nombre_cientifico": "Jasminum officinale",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 5, "verano": 4, "otono": 8, "invierno": 12 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 4, "verano": 3, "otono": 6, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno o media sombra.",
+        "temperatura": "15 a 30 grados C.",
+        "humedad": "Media.",
+        "abono": "Cada 3 semanas en primavera y verano.",
+        "poda": "Podar despues de florecer.",
+        "sustrato": "Fertil y drenado.",
+        "toxicidad": "No toxico.",
+        "problemas_comunes": ["poca floracion por falta de sol", "pulgones en brotes"],
+        "notas": "Necesita tutor para trepar."
+      }
+    },
+    {
+      "nombre": "Rosa",
+      "alias": ["rosal", "rosa china"],
+      "nombre_cientifico": "Rosa spp.",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 5, "verano": 4, "otono": 8, "invierno": 12 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 4, "verano": 3, "otono": 6, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno, al menos 6 horas.",
+        "temperatura": "10 a 28 grados C.",
+        "humedad": "Media.",
+        "abono": "Abono para rosales cada 3 semanas.",
+        "poda": "Poda anual a fines del invierno.",
+        "sustrato": "Profundo, fertil y drenado.",
+        "toxicidad": "Espinas; no toxica.",
+        "problemas_comunes": ["oidio y mancha negra", "pulgones en brotes nuevos"],
+        "notas": "Regar en la base para no mojar las hojas."
+      }
+    },
+    {
+      "nombre": "Hortensia",
+      "alias": ["hydrangea", "hortensias"],
+      "nombre_cientifico": "Hydrangea macrophylla",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 3, "verano": 2, "otono": 5, "invierno": 8 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 2, "verano": 2, "otono": 4, "invierno": 6 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Semisombra o sol de la mañana.",
+        "temperatura": "15 a 25 grados C.",
+        "humedad": "Alta.",
+        "abono": "Abono para acidofilas cada 3 semanas.",
+        "poda": "Podar despues de florecer.",
+        "sustrato": "Humedo, rico y ligeramente acido.",
+        "toxicidad": "Toxica para mascotas.",
+        "problemas_comunes": ["hojas quemadas por sol fuerte", "flores verdes por exceso de sombra"],
+        "notas": "El color de la flor depende del pH del suelo."
+      }
+    },
+    {
+      "nombre": "Limonero",
+      "alias": ["limon", "citrus limon"],
+      "nombre_cientifico": "Citrus limon",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 6, "verano": 4, "otono": 8, "invierno": 12 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 5, "verano": 3, "otono": 7, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Sol pleno, 6 a 8 horas.",
+        "temperatura": "15 a 30 grados C; proteger de heladas.",
+        "humedad": "Media.",
+        "abono": "Citricos cada 4 semanas en crecimiento.",
+        "poda": "Poda de formacion a fines del invierno.",
+        "sustrato": "Fertil y drenado.",
+        "toxicidad": "No toxico.",
+        "problemas_comunes": ["hojas amarillas por falta de hierro", "cochinilla en hojas y tallos"],
+        "notas": "Riego profundo y espaciado."
+      }
+    },
+    {
+      "nombre": "Espatifilo",
+      "alias": ["spathiphyllum", "lirio de paz", "cuna de moises"],
+      "nombre_cientifico": "Spathiphyllum wallisii",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 5, "verano": 4, "otono": 7, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 4, "verano": 3, "otono": 6, "invierno": 8 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Semisombra.",
+        "temperatura": "18 a 28 grados C.",
+        "humedad": "Alta.",
+        "abono": "Cada 4 semanas en primavera y verano.",
+        "poda": "Quitar hojas y flores secas.",
+        "sustrato": "Rico y humedo.",
+        "toxicidad": "Toxica para mascotas.",
+        "problemas_comunes": ["hojas caidas por falta de agua", "puntas marrones por baja humedad"],
+        "notas": "Avisa cuando tiene sed bajando las hojas."
+      }
+    },
+    {
+      "nombre": "Generico",
+      "alias": ["default", "generica", "desconocida"],
+      "nombre_cientifico": "Planta de interior promedio",
+      "riego": {
+        "interior": {
+          "base_dias": { "primavera": 7, "verano": 5, "otono": 10, "invierno": 14 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        },
+        "exterior": {
+          "base_dias": { "primavera": 5, "verano": 3, "otono": 7, "invierno": 10 },
+          "factor_exposicion": { "sol": 0.8, "media_sombra": 1.0, "sombra": 1.3 }
+        }
+      },
+      "factor_zona": { "calido": 0.8, "templado": 1.0, "frio": 1.3, "arido": 0.85 },
+      "cuidados": {
+        "luz": "Luz indirecta brillante.",
+        "temperatura": "15 a 28 grados C.",
+        "humedad": "Media.",
+        "abono": "Cada 4 semanas en primavera y verano.",
+        "poda": "Retirar hojas secas.",
+        "sustrato": "Suelto y bien drenado.",
+        "toxicidad": "Verificar segun la especie.",
+        "problemas_comunes": ["exceso o falta de riego", "falta de luz"],
+        "notas": "Revisar el sustrato antes de cada riego."
+      }
+    }
+  ]
+}

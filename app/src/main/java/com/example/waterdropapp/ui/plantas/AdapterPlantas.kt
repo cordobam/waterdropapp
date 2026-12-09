@@ -20,7 +20,8 @@ class AdapterPlantas(
     private val onAccionesClick: ((EstadoPlantasDTO) -> Unit)? = null,
     private val onEditarPlanta: ((Int) -> Unit)? = null,
     private val onEliminarPlanta: ((Int) -> Unit)? = null,
-    private val onEditarClick: ((Int) -> Unit)? = null
+    private val onEditarClick: ((Int) -> Unit)? = null,
+    private val onCuidadosClick: ((EstadoPlantasDTO) -> Unit)? = null
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     enum class Modo {
@@ -79,6 +80,7 @@ class AdapterPlantas(
         private val btnRegar = itemView.findViewById<MaterialCardView>(R.id.btnRegar)
 
         private val btnEditar = itemView.findViewById<MaterialCardView>(R.id.btnEditar)
+        private val btnCuidados = itemView.findViewById<MaterialCardView>(R.id.btnCuidados)
 
         fun bind(dto: EstadoPlantasDTO) {
             tvNombre.text = dto.nombre
@@ -109,6 +111,9 @@ class AdapterPlantas(
             }
 
             btnEditar.setOnClickListener { onEditarClick?.invoke(dto.plantaId) }
+
+            btnCuidados.visibility = if (onCuidadosClick != null) View.VISIBLE else View.GONE
+            btnCuidados.setOnClickListener { onCuidadosClick?.invoke(dto) }
         }
     }
 
