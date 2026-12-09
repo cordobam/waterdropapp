@@ -20,6 +20,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.example.waterdropapp.data.local.model.DBHelper
 import com.example.waterdropapp.ui.plantas.AdapterPlantas
+import com.example.waterdropapp.ui.plantas.OpcionesPlanta
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
@@ -90,6 +91,11 @@ class CargarPlantasFragment : Fragment(R.layout.fragment_cargar_plantas) {
         adapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
         spinnerGrupos.adapter = adapter
 
+        val spinnerUbicacion = view.findViewById<Spinner>(R.id.spinnerUbicacion)
+        val spinnerExposicion = view.findViewById<Spinner>(R.id.spinnerExposicion)
+        configurarSpinner(spinnerUbicacion, OpcionesPlanta.etiquetasUbicacion(safeContext), 0)
+        configurarSpinner(spinnerExposicion, OpcionesPlanta.etiquetasExposicion(safeContext), 1)
+
         // carga de foto
         layoutPlaceholder = view.findViewById<LinearLayout>(R.id.layoutPlaceholder)
         imgPreview = view.findViewById(R.id.imgPreview)
@@ -116,8 +122,10 @@ class CargarPlantasFragment : Fragment(R.layout.fragment_cargar_plantas) {
             val dias = diasString.toIntOrNull() ?: 0
             val diasString_inv = view.findViewById<EditText>(R.id.etDiasMaxInvierno).text.toString()
             val dias_inv = diasString_inv.toIntOrNull() ?: 0
+            val ubicacion = OpcionesPlanta.UBICACIONES[spinnerUbicacion.selectedItemPosition]
+            val exposicion = OpcionesPlanta.EXPOSICIONES[spinnerExposicion.selectedItemPosition]
             //insert plantas
-            val values = plantaRepo.putPlantas(nombre, dias, imagenNuevaPath, dias_inv)
+            val values = plantaRepo.putPlantas(nombre, dias, imagenNuevaPath, dias_inv, ubicacion, exposicion)
 
             // insert gruposplantas
             val valueInt: Int = values.toInt()
@@ -168,6 +176,8 @@ class CargarPlantasFragment : Fragment(R.layout.fragment_cargar_plantas) {
         val etDias = dialogView.findViewById<EditText>(R.id.etDias)
         val etDiasInv = dialogView.findViewById<EditText>(R.id.etDiasInv)
         val spGrupos = dialogView.findViewById<Spinner>(R.id.spGrupos)
+        val spUbicacion = dialogView.findViewById<Spinner>(R.id.spUbicacion)
+        val spExposicion = dialogView.findViewById<Spinner>(R.id.spExposicion)
         val imgPlanta = dialogView.findViewById<ImageView>(R.id.imgPlantaEditar)
         val btnCambiarFoto = dialogView.findViewById<Button>(R.id.btnCambiarFoto)
 
@@ -176,6 +186,17 @@ class CargarPlantasFragment : Fragment(R.layout.fragment_cargar_plantas) {
         etNombre.setText(plantaActual?.nombre)
         etDias.setText(plantaActual?.dias_max_sin_riego.toString())
         etDiasInv.setText(plantaActual?.dias_max_sin_riego_invierno.toString())
+
+        configurarSpinner(
+            spUbicacion,
+            OpcionesPlanta.etiquetasUbicacion(requireContext()),
+            OpcionesPlanta.posicionUbicacion(plantaActual?.ubicacion)
+        )
+        configurarSpinner(
+            spExposicion,
+            OpcionesPlanta.etiquetasExposicion(requireContext()),
+            OpcionesPlanta.posicionExposicion(plantaActual?.exposicion)
+        )
 
         imagenNuevaPath = plantaActual?.imagen_path
 
@@ -227,11 +248,13 @@ class CargarPlantasFragment : Fragment(R.layout.fragment_cargar_plantas) {
             val nombre = etNombre.text.toString()
             val diasInt = etDias.text.toString().toIntOrNull() ?: 0
             val diasInt_inv = etDiasInv.text.toString().toIntOrNull() ?: 0
+            val ubicacion = OpcionesPlanta.UBICACIONES[spUbicacion.selectedItemPosition]
+            val exposicion = OpcionesPlanta.EXPOSICIONES[spExposicion.selectedItemPosition]
 
             // insert gruposplantas
             val grupo_plantas = grupoRepo.actualizarGrupoPlanta(id,codigoGrupo)
 
-            plantaRepo.actualizarPlantas(id, nombre, diasInt, imagenNuevaPath,diasInt_inv  )
+            plantaRepo.actualizarPlantas(id, nombre, diasInt, imagenNuevaPath, diasInt_inv, ubicacion, exposicion)
             Toast.makeText(requireContext(), getString(R.string.common_saved), Toast.LENGTH_SHORT).show()
             viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
                 val lista = plantaRepo.obtenerEstadoPlantas()
@@ -280,6 +303,17 @@ class CargarPlantasFragment : Fragment(R.layout.fragment_cargar_plantas) {
         } else {
             Toast.makeText(requireContext(), getString(R.string.common_delete_failed), Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun configurarSpinner(spinner: Spinner, etiquetas: List<String>, seleccion: Int) {
+        val adapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            etiquetas
+        )
+        adapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+        spinner.setSelection(seleccion.coerceIn(0, (etiquetas.size - 1).coerceAtLeast(0)))
     }
 
     fun guardarImagenInterna(uri: Uri): String {

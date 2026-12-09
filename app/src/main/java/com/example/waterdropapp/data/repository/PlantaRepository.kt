@@ -34,7 +34,18 @@ class PlantaRepository(
         }
     }
 
-    fun putPlantas(nombre: String , dias: Int , imagenPath: String?, dias_inv: Int): Long {
+    private val cuidadoRepository: CuidadoRepository? by lazy {
+        context?.let { ctx -> CuidadoRepository(db, ctx) }
+    }
+
+    fun putPlantas(
+        nombre: String,
+        dias: Int,
+        imagenPath: String?,
+        dias_inv: Int,
+        ubicacion: String = "interior",
+        exposicion: String = "media_sombra"
+    ): Long {
         val db = db.writableDatabase
         val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         val fechaHoy = formatter.format(Date())
@@ -45,8 +56,25 @@ class PlantaRepository(
             put("imagen_path", imagenPath)
             put("fecha_creacion", fechaHoy)
             put("dias_max_sin_riego_invierno", dias_inv)
+            put("ubicacion", ubicacion)
+            put("exposicion", exposicion)
         }
-        return db.insert(TABLE_NAME_PLANTAS, null, values)
+        val id = db.insert(TABLE_NAME_PLANTAS, null, values)
+
+        if (id > 0) {
+            try {
+                cuidadoRepository?.generarDesdeCatalogo(
+                    plantaId = id.toInt(),
+                    nombre = nombre,
+                    ubicacion = ubicacion,
+                    exposicion = exposicion
+                )
+            } catch (e: Exception) {
+                Log.e("PlantaRepository", "No se pudo generar el cuidado inicial", e)
+            }
+        }
+
+        return id
     }
 
     fun eliminarPlantas(planta_id:Int): Int {
@@ -88,19 +116,44 @@ class PlantaRepository(
 
 
 
-    fun actualizarPlantas(planta_id : Int,nombre: String , dias: Int, imagen_path: String?, dias_inv: Int): Int {
+    fun actualizarPlantas(
+        planta_id: Int,
+        nombre: String,
+        dias: Int,
+        imagen_path: String?,
+        dias_inv: Int,
+        ubicacion: String = "interior",
+        exposicion: String = "media_sombra"
+    ): Int {
         val db = db.writableDatabase
         val values = ContentValues().apply {
             put("nombre", nombre)
             put("dias_max_sin_riego", dias)
             put("imagen_path", imagen_path)
             put("dias_max_sin_riego_invierno", dias_inv)
+            put("ubicacion", ubicacion)
+            put("exposicion", exposicion)
         }
-        return db.update(
+        val filas = db.update(
             TABLE_NAME_PLANTAS,
             values,
             "planta_id = ?",                  // WHERE
             arrayOf(planta_id.toString()))
+
+        if (filas > 0) {
+            try {
+                cuidadoRepository?.generarDesdeCatalogo(
+                    plantaId = planta_id,
+                    nombre = nombre,
+                    ubicacion = ubicacion,
+                    exposicion = exposicion
+                )
+            } catch (e: Exception) {
+                Log.e("PlantaRepository", "No se pudo regenerar el cuidado", e)
+            }
+        }
+
+        return filas
     }
 
     fun getPlantas(): List<Pair<Int, String>> {
@@ -123,7 +176,7 @@ class PlantaRepository(
     fun getPlantasPorId(plantaId: Int): Plantas? {
         val lista = mutableListOf<Plantas>()
         val db = db.readableDatabase
-        val cursor = db.rawQuery("        SELECT p.planta_id, p.nombre, p.dias_max_sin_riego, p.imagen_path, gp.grupo_id, p.dias_max_sin_riego_invierno\n" +
+        val cursor = db.rawQuery("        SELECT p.planta_id, p.nombre, p.dias_max_sin_riego, p.imagen_path, gp.grupo_id, p.dias_max_sin_riego_invierno, p.ubicacion, p.exposicion\n" +
                 "        FROM $TABLE_NAME_PLANTAS p\n" +
                 "        LEFT JOIN $TABLE_NAME_GRUPOS_MANY gp ON p.planta_id = gp.planta_id\n" +
                 "        WHERE p.activo = 1 AND p.planta_id = ?", arrayOf(plantaId.toString()))
@@ -137,6 +190,8 @@ class PlantaRepository(
             val imagen_path = cursor.getString(cursor.getColumnIndexOrThrow("imagen_path"))
             val grupoId = cursor.getInt(cursor.getColumnIndexOrThrow("grupo_id"))
             val dias_max_sin_riego_invierno = cursor.getInt(cursor.getColumnIndexOrThrow("dias_max_sin_riego_invierno"))
+            val ubicacion = cursor.getString(cursor.getColumnIndexOrThrow("ubicacion")) ?: "interior"
+            val exposicion = cursor.getString(cursor.getColumnIndexOrThrow("exposicion")) ?: "media_sombra"
 
             planta =
                 Plantas(
@@ -146,7 +201,9 @@ class PlantaRepository(
                     activo = null,
                     imagen_path = imagen_path,
                     grupo_id = grupoId,
-                    dias_max_sin_riego_invierno= dias_max_sin_riego_invierno
+                    dias_max_sin_riego_invierno= dias_max_sin_riego_invierno,
+                    ubicacion = ubicacion,
+                    exposicion = exposicion
                 )
         }
 

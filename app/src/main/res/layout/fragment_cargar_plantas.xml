@@ -234,6 +234,42 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"/>
 
+                    <!-- Label ubicación -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/plantas_location_label"
+                        android:textColor="#888888"
+                        android:textSize="11sp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="6dp"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerUbicacion"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_spinner_green"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"/>
+
+                    <!-- Label exposición -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/plantas_exposure_label"
+                        android:textColor="#888888"
+                        android:textSize="11sp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="6dp"/>
+
+                    <Spinner
+                        android:id="@+id/spinnerExposicion"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_spinner_green"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"/>
+
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>

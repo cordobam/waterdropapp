@@ -96,6 +96,36 @@
     <string name="plantas_action_fertilize">Abonar</string>
     <string name="plantas_action_prune">Podar</string>
 
+    <!-- PLANTAS: ubicación y exposición -->
+    <string name="plantas_location_label">Ubicación</string>
+    <string name="plantas_location_indoor">Interior</string>
+    <string name="plantas_location_outdoor">Exterior</string>
+    <string name="plantas_exposure_label">Exposición</string>
+    <string name="plantas_exposure_sun">Sol</string>
+    <string name="plantas_exposure_partial">Media sombra</string>
+    <string name="plantas_exposure_shade">Sombra</string>
+
+    <!-- CUIDADOS -->
+    <string name="plantas_care_button">Ver cuidados</string>
+    <string name="cuidados_title">Cuidados</string>
+    <string name="cuidados_irrigation_title">Riego aproximado</string>
+    <string name="cuidados_days">días</string>
+    <string name="cuidados_light">Luz</string>
+    <string name="cuidados_temperature">Temperatura</string>
+    <string name="cuidados_humidity">Humedad</string>
+    <string name="cuidados_fertilizer">Abono</string>
+    <string name="cuidados_pruning">Poda</string>
+    <string name="cuidados_substrate">Sustrato</string>
+    <string name="cuidados_toxicity">Toxicidad</string>
+    <string name="cuidados_common_problems">Problemas comunes</string>
+    <string name="cuidados_notes">Notas</string>
+    <string name="cuidados_generic_warning">Cuidados genéricos: especie no reconocida. Agregala al catálogo para ver datos específicos.</string>
+    <string name="cuidados_meta">%1$s · %2$s · Zona %3$s</string>
+    <string name="cuidados_no_data">Sin datos</string>
+    <string name="cuidados_generate">Generar cuidados</string>
+    <string name="cuidados_empty">Todavía no hay cuidados para esta planta.</string>
+    <string name="cuidados_error">No se pudieron cargar los cuidados.</string>
+
     <!-- PLANTAS: códigos -->
     <string name="plantas_toast_group_watered">Grupo regado</string>
     <string name="plantas_edit_plant_title">Editar Planta</string>
