@@ -30,15 +30,18 @@
         <!-- Imagen -->
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgPlanta"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_planta"
             app:shapeAppearanceOverlay="@style/CircleImage"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintHeight_min="52dp"
+            app:layout_constraintHeight_max="64dp"
             android:layout_marginStart="4dp"
             app:layout_constraintStart_toEndOf="@id/viewUrgencia"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="@id/barrierTexto"/>
 
         <!-- Nombre -->
         <TextView
@@ -50,9 +53,11 @@
             android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="#1A3A1F"
+            android:maxLines="2"
+            android:ellipsize="end"
             app:layout_constraintStart_toEndOf="@id/imgPlanta"
-            app:layout_constraintTop_toTopOf="@id/imgPlanta"
-            app:layout_constraintEnd_toStartOf="@id/btnCuidados"/>
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
         <!-- Días sin regar -->
         <TextView
@@ -66,7 +71,7 @@
             android:textSize="12sp"
             app:layout_constraintStart_toEndOf="@id/imgPlanta"
             app:layout_constraintTop_toBottomOf="@id/tvNombre"
-            app:layout_constraintEnd_toStartOf="@id/btnCuidados"/>
+            app:layout_constraintEnd_toEndOf="parent"/>
 
         <!-- Badge grupo -->
         <TextView
@@ -77,6 +82,8 @@
             android:layout_marginTop="4dp"
             android:textColor="#888888"
             android:textSize="11sp"
+            android:maxLines="1"
+            android:ellipsize="end"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:paddingTop="2dp"
@@ -84,83 +91,162 @@
             android:background="@drawable/bg_badge_grupo"
             app:layout_constraintStart_toEndOf="@id/imgPlanta"
             app:layout_constraintTop_toBottomOf="@id/tvDias"
-            app:layout_constraintEnd_toStartOf="@id/btnCuidados"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0"/>
 
-        <!-- Botón Regar -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btnRegar"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackgroundBorderless"
-            app:cardBackgroundColor="#3A7D44"
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrierTexto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:barrierAllowsGoneWidgets="true"
+            app:constraint_referenced_ids="tvDias,tvGruposNombres"/>
+
+        <!-- Barra de acciones -->
+        <LinearLayout
+            android:id="@+id/layoutAcciones"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:weightSum="3"
+            app:layout_constraintStart_toStartOf="@id/imgPlanta"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/barrierTexto"
             app:layout_constraintBottom_toBottomOf="parent">
 
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_water_drop"
-                android:scaleType="centerInside"/>
+            <!-- Botón Regar -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnRegar"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="4dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/plantas_action_water"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#3A7D44">
 
-        </com.google.android.material.card.MaterialCardView>
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp">
 
-        <!-- Botón Cuidados -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btnCuidados"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="@string/plantas_care_button"
-            android:foreground="?attr/selectableItemBackgroundBorderless"
-            app:cardBackgroundColor="#3A7D44"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/btnEditar"
-            app:layout_constraintBottom_toBottomOf="parent">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_water_drop"
+                        app:tint="@android:color/white"
+                        android:scaleType="centerInside"/>
 
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:src="@android:drawable/ic_menu_info_details"
-                app:tint="@android:color/white"
-                android:scaleType="centerInside"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/plantas_action_water"
+                        android:textColor="@android:color/white"
+                        android:textSize="11sp"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-        </com.google.android.material.card.MaterialCardView>
+            <!-- Botón Cuidados -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnCuidados"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="4dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/cuidados_title"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#3A7D44">
 
-        <!-- Botón Editar -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/btnEditar"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackgroundBorderless"
-            app:cardBackgroundColor="#3A7D44"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/btnRegar"
-            app:layout_constraintBottom_toBottomOf="parent">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp">
 
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:src="@android:drawable/ic_menu_preferences"
-                app:tint="@android:color/white"
-                android:scaleType="centerInside"/>
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@android:drawable/ic_menu_info_details"
+                        app:tint="@android:color/white"
+                        android:scaleType="centerInside"/>
 
-        </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/cuidados_title"
+                        android:textColor="@android:color/white"
+                        android:textSize="11sp"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Botón Editar -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnEditar"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="0dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/common_edit"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#3A7D44">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@android:drawable/ic_menu_preferences"
+                        app:tint="@android:color/white"
+                        android:scaleType="centerInside"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/common_edit"
+                        android:textColor="@android:color/white"
+                        android:textSize="11sp"
+                        android:maxLines="1"
+                        android:ellipsize="end"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
